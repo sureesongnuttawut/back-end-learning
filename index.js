@@ -2,8 +2,29 @@ const express = require('express');
 const app = express();
 const port = 3000;
 
+app.use(express.json());
+
+let department = [
+    {id:1, name:"IT"},
+    {id:2, name:"DBT"},
+];
+
 app.get("/", (req,res)=> {
-    res.send("<h1>KUY TA WAN</h1>");
+    res.send("<h1>CAPITAIN</h1>");
+});
+
+
+app.get("/department", (req,res)=> {
+    res.send(department);
+});
+
+app.post("/department", (req,res)=> {
+    let newDepartment = {
+        id: department.length + 1,
+        name: req.body.name
+    };    
+    department.push(newDepartment);
+    res.send(department); 
 });
 
     app.listen(port, () => {
